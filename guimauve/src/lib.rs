@@ -91,7 +91,18 @@
 //! [axum]: https://github.com/tokio-rs/axum
 //! [onnx]: https://github.com/onnx/onnx
 
+#![warn(clippy::cargo)]
+#![warn(clippy::dbg_macro)]
+#![warn(clippy::derive_partial_eq_without_eq)]
+#![warn(clippy::exhaustive_enums, clippy::exhaustive_structs)]
 #![warn(clippy::pedantic)]
+#![warn(missing_copy_implementations)]
+#![warn(missing_debug_implementations)]
+#![warn(missing_docs)]
+#![warn(rustdoc::missing_crate_level_docs)]
+#![warn(unreachable_pub)]
+#![allow(clippy::multiple_crate_versions)]
+
 pub mod model_plugin;
 #[cfg(feature = "server")]
 pub mod server;
