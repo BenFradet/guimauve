@@ -1,3 +1,42 @@
+//! [`ModelPlugin`] is the core trait of guimauve.
+//! Implementing it will define how the server and model interact with each other.
+//!
+//! It is decomposed in three phases:
+//! - preprocessing where the incoming HTTP request's body is turned into input ready to be fed to the model
+//! - infer where the model input is fed to the model and an output is generated
+//! - postprocessing where the model output is turned into a JSON which will become the body of the HTTP response
+//!
+//! ```rust,no_run
+//! use burn::backend::Flex;
+//! use burn::tensor::{Int, Tensor};
+//! use guimauve::model_plugin::ModelPlugin;
+//!
+//! struct MyPlugin;
+//!
+//! impl ModelPlugin for MyPlugin {
+//!     type Request = serde_json::value::Value;
+//!     type Response = serde_json::value::Value;
+//!     type ModelInput = Tensor<Flex, 2, Int>;
+//!     type ModelOutput = Tensor<Flex, 2, Int>;
+//!     type Error = anyhow::Error;
+//!
+//!     fn pre(&self, req: Self::Request) -> Result<Self::ModelInput, Self::Error> {
+//!         // parse and prepare model input
+//!         todo!()
+//!     }
+//!
+//!     fn infer(&self, input: Self::ModelInput) -> Result<Self::ModelOutput, Self::Error> {
+//!         // run inference
+//!         todo!()
+//!     }
+//!
+//!     fn post(&self, output: Self::ModelOutput) -> Result<Self::Response, Self::Error> {
+//!         // format response
+//!         todo!()
+//!     }
+//! }
+//! ```
+
 use serde::{Serialize, de::DeserializeOwned};
 
 /// Trait which drives the interaction between the [`Server`] and the model.

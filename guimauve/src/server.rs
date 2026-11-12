@@ -1,3 +1,8 @@
+//! The server is reponsible for handling the incoming HTTP requests and feeding them to the
+//! [`ModelPlugin`], capturing its output and constructing HTTP responses.
+//!
+//! It handles concurrency.
+
 use std::{sync::Arc, time::Duration};
 
 use anyhow::Result;
@@ -12,6 +17,8 @@ use tokio::{net::TcpListener, signal, sync::Semaphore, task};
 
 use crate::model_plugin::ModelPlugin;
 
+/// Server definition
+#[derive(Debug)]
 pub struct Server<P: ModelPlugin> {
     plugin: P,
     address: String,
@@ -125,6 +132,8 @@ impl<P: ModelPlugin> Clone for ServerState<P> {
     }
 }
 
+/// Server builder
+#[derive(Debug)]
 pub struct ServerBuilder<P: ModelPlugin> {
     plugin: P,
     address: Option<String>,

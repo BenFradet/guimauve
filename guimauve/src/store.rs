@@ -1,8 +1,11 @@
+//! Utilities between guimauve and burn
+
 use anyhow::{Context, Result};
 use burn::{Tensor, prelude::Backend, tensor::BasicOps};
 use burn_store::{ModuleStore, SafetensorsStore};
 
 // TODO: might make sense to upstream this
+
 /// Gets a tensor from a safetensors file using its name.
 ///
 /// # Arguments
