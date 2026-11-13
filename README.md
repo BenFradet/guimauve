@@ -95,7 +95,7 @@ curl -X POST http://0.0.0.0:3000/v1/infer \
 ```
 
 You can check the tutorial below for a full-fledged example or the examples in
-[the dedicated folder][./examples].
+the [./examples/] folder.
 
 ## Tutorial
 
@@ -149,8 +149,8 @@ This will output a `transformer.onnx` file.
 
 ### Building the inference server docker image
 
-Modify ./crates/onnx-example/build.rs and point the path to where your `transformer.onnx` file is
-located.
+Modify [./examples/onnx-example/build.rs] and point the path to where your `transformer.onnx` file
+is located.
 
 Build the Docker image, `ARTIFACTS_DIR` should contain the tokenizer files built previously. 
 

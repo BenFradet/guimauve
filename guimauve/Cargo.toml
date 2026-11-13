@@ -7,7 +7,7 @@ description = "Inference server built on top of Burn and Axum"
 repository = "https://github.com/BenFradet/guimauve"
 readme = "README.md"
 categories = ["artificial-intelligence", "web-programming::http-server"]
-keywords = ["artificial-intelligence", "machine-learning", "server", "burn", "axum"]
+keywords = ["machine-learning", "burn", "onnx", "server", "axum"]
 authors = ["Ben Fradet"]
 
 [dependencies]
