@@ -2,6 +2,7 @@
 name = "guimauve"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.85"
 license = "MIT OR Apache-2.0"
 description = "Inference server built on top of Burn and Axum"
 repository = "https://github.com/BenFradet/guimauve"
@@ -16,12 +17,13 @@ axum = { version = "0.8.9", optional = true }
 burn = { version = "0.21.0", features = ["flex"], optional = true }
 burn-store = { version = "0.21.0", optional = true }
 serde = "1.0.228"
-tokio = { version = "1.52.3", features = ["full"], optional = true }
+tokio = { version = "1.52.3", features = ["net", "rt-multi-thread", "signal", "sync", "time"], optional = true }
 tracing = { version = "0.1.44", optional = true }
 
 [dev-dependencies]
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.151"
+tokio = { version = "1.52.3", features = ["macros"] }
 tower = { version = "0.5.3", features = ["util"] }
 
 [features]
