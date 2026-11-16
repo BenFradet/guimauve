@@ -35,6 +35,8 @@ impl TestPlugin {
         }
     }
 
+    // peak_in_flight is only used in the concurrency crate, not the router one
+    #[allow(dead_code)]
     pub fn peak_in_flight(&self) -> Arc<AtomicUsize> {
         Arc::clone(&self.peak_in_flight)
     }
