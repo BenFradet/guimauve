@@ -9,7 +9,12 @@ use anyhow::{Context, Result, bail};
 use clap::Parser;
 use reqwest::Client;
 use serde_json::Value;
-use std::{fs::File, io::{BufRead, BufReader}, path::PathBuf, process::ExitCode};
+use std::{
+    fs::File,
+    io::{BufRead, BufReader},
+    path::PathBuf,
+    process::ExitCode,
+};
 
 use crate::config::Config;
 

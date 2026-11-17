@@ -1,4 +1,8 @@
-use std::{collections::HashSet, fmt::{Display, Formatter}, hash::Hash};
+use std::{
+    collections::HashSet,
+    fmt::{Display, Formatter},
+    hash::Hash,
+};
 
 use crate::{json_pointer::JsonPointer, persistence::Persistence};
 
@@ -77,7 +81,12 @@ fn keys(f: &mut Formatter<'_>, label: &str, keys: &[String]) -> std::fmt::Result
         return writeln!(f, "  {label}: none");
     }
     let shown = keys.len().min(MAX_KEYS);
-    writeln!(f, "  {label} ({}): {}", keys.len(), keys[..shown].join(", "))?;
+    writeln!(
+        f,
+        "  {label} ({}): {}",
+        keys.len(),
+        keys[..shown].join(", ")
+    )?;
     if keys.len() > shown {
         writeln!(f, "    and {} more", keys.len() - shown)?;
     }
