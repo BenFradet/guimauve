@@ -1,8 +1,0 @@
-{
-  "venvPath": ".",
-  "venv": ".venv",
-  "reportPrivateImportUsage": false,
-  "executionEnvironments": [
-    { "root": "src" }
-  ]
-}
