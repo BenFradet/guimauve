@@ -18,5 +18,5 @@ tracing = "0.1.44"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
 
 [build-dependencies]
-burn-onnx = { version = "0.21.0" }
+burn-onnx = { version = "0.22.0" }
 #burn-onnx = { path = "../../burn-onnx/crates/burn-onnx" }
